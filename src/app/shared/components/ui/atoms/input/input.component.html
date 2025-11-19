@@ -1,0 +1,40 @@
+<div class="input-wrapper">
+  @if (label()) {
+    <label class="input-label">
+      {{ label() }}
+      @if (required()) {
+        <span class="required">*</span>
+      }
+    </label>
+  }
+  
+  <div class="input-container" [class.has-error]="error()" [class.has-icon]="icon()">
+    @if (icon() && iconPosition() === 'left') {
+      <span class="input-icon left" [innerHTML]="icon()"></span>
+    }
+    
+    <input
+      [type]="type()"
+      [placeholder]="placeholder()"
+      [disabled]="disabled()"
+      [readonly]="readonly()"
+      [required]="required()"
+      [value]="value"
+      (input)="onInput($event)"
+      (blur)="onBlurEvent($event)"
+      (focus)="onFocusEvent($event)"
+      class="input-field"
+    />
+    
+    @if (icon() && iconPosition() === 'right') {
+      <span class="input-icon right" [innerHTML]="icon()"></span>
+    }
+  </div>
+  
+  @if (error()) {
+    <span class="input-error">{{ error() }}</span>
+  } @else if (hint()) {
+    <span class="input-hint">{{ hint() }}</span>
+  }
+</div>
+

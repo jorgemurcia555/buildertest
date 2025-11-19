@@ -1,0 +1,112 @@
+.dashboard {
+  width: 100%;
+}
+
+.dashboard-header {
+  margin-bottom: 32px;
+
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 8px 0;
+
+    .dark & {
+      color: white;
+    }
+  }
+
+  p {
+    font-size: 16px;
+    color: #6b7280;
+    margin: 0;
+
+    .dark & {
+      color: #94a3b8;
+    }
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  transition: all 0.2s ease;
+
+  .dark & {
+    background: #1e293b;
+    border-color: #334155;
+  }
+
+  &:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 8px;
+
+  .dark & {
+    color: #94a3b8;
+  }
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+
+  .dark & {
+    color: white;
+  }
+}
+
+.stat-change {
+  font-size: 14px;
+  font-weight: 500;
+
+  &.trend-up {
+    color: #10b981;
+  }
+
+  &.trend-down {
+    color: #ef4444;
+  }
+}
+
+.dashboard-content {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+
+  .dark & {
+    background: #1e293b;
+    border-color: #334155;
+  }
+}
+
+.content-section {
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 16px 0;
+
+    .dark & {
+      color: white;
+    }
+  }
+}
+

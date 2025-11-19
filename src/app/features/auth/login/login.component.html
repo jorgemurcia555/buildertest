@@ -1,0 +1,44 @@
+<div class="login-container">
+  <h1 class="login-title">Iniciar Sesión</h1>
+  <p class="login-subtitle">Ingresa tus credenciales para continuar</p>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+    <app-input
+      formControlName="email"
+      type="email"
+      label="Email"
+      placeholder="tu@email.com"
+      [required]="true"
+    />
+
+    <app-input
+      formControlName="password"
+      type="password"
+      label="Contraseña"
+      placeholder="••••••••"
+      [required]="true"
+    />
+
+    <div class="form-options">
+      <label class="checkbox-label">
+        <input type="checkbox" formControlName="rememberMe" />
+        <span>Recordarme</span>
+      </label>
+      <a routerLink="/auth/forgot-password" class="forgot-link">¿Olvidaste tu contraseña?</a>
+    </div>
+
+    <app-button
+      type="submit"
+      variant="primary"
+      [fullWidth]="true"
+      [loading]="isLoading()"
+    >
+      Iniciar Sesión
+    </app-button>
+  </form>
+
+  <div class="login-footer">
+    <p>¿No tienes una cuenta? <a routerLink="/auth/register">Regístrate</a></p>
+  </div>
+</div>
+

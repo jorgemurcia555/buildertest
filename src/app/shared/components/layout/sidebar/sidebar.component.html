@@ -1,0 +1,61 @@
+<aside 
+  class="sidebar"
+  [class.expanded]="isExpanded()"
+  (mouseenter)="expand()"
+  (mouseleave)="collapse()"
+>
+  <!-- Logo -->
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+        <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+    </div>
+    <span class="logo-text">MFlow</span>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sidebar-nav">
+    @for (item of visibleMenuItems; track item.route) {
+      <a 
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        class="menu-item"
+        [title]="item.label"
+      >
+        <div class="menu-icon" [innerHTML]="item.icon"></div>
+        <span class="menu-label">{{ item.label }}</span>
+        @if (item.badge) {
+          <span class="menu-badge">{{ item.badge }}</span>
+        }
+      </a>
+    }
+  </nav>
+
+  <!-- User Section -->
+  <div class="sidebar-footer">
+    <div class="user-section">
+      <div class="user-avatar">
+        @if (currentUser()?.avatar) {
+          <img [src]="currentUser()?.avatar" [alt]="currentUser()?.name">
+        } @else {
+          <img [src]="'https://api.dicebear.com/7.x/avataaars/svg?seed=' + (currentUser()?.name || 'user')" alt="User">
+        }
+        <span class="status-indicator"></span>
+      </div>
+      <div class="user-info">
+        <p class="user-name">{{ currentUser()?.name }}</p>
+        <p class="user-email">{{ currentUser()?.email }}</p>
+      </div>
+      <button class="logout-btn" (click)="logout()" title="Cerrar sesión">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</aside>
+

@@ -1,0 +1,16 @@
+<div class="admin-layout" [class.dark]="themeService.isDark()">
+  <app-sidebar />
+  
+  <div class="main-content">
+    <app-navbar />
+    
+    <main class="content-area">
+      <router-outlet />
+    </main>
+    
+    <footer class="footer">
+      <p>&copy; 2025 MFlow. All rights reserved.</p>
+    </footer>
+  </div>
+</div>
+

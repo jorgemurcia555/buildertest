@@ -1,0 +1,26 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p>Bienvenido de vuelta</p>
+  </div>
+
+  <div class="stats-grid">
+    @for (stat of stats; track stat.label) {
+      <div class="stat-card">
+        <div class="stat-label">{{ stat.label }}</div>
+        <div class="stat-value">{{ stat.value }}</div>
+        <div class="stat-change" [class]="'trend-' + stat.trend">
+          {{ stat.change }}
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="dashboard-content">
+    <div class="content-section">
+      <h2>Campañas Recientes</h2>
+      <p>Aquí irán las campañas recientes...</p>
+    </div>
+  </div>
+</div>
+

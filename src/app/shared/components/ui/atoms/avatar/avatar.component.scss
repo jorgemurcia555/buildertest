@@ -1,0 +1,50 @@
+.avatar-wrapper {
+  @apply relative inline-flex items-center justify-center rounded-full;
+  @apply bg-gray-200 dark:bg-gray-700;
+  @apply overflow-hidden;
+  
+  .avatar-image {
+    @apply w-full h-full object-cover;
+  }
+  
+  .avatar-placeholder {
+    @apply w-full h-full flex items-center justify-center;
+    @apply font-semibold text-gray-600 dark:text-gray-300;
+    @apply bg-gradient-to-br from-primary-400 to-primary-600 text-white;
+  }
+}
+
+.status-indicator {
+  @apply absolute bottom-0 right-0 rounded-full border-2 border-white dark:border-gray-800;
+  
+  &.status-online {
+    @apply bg-green-500;
+  }
+  
+  &.status-offline {
+    @apply bg-gray-400;
+  }
+  
+  &.status-away {
+    @apply bg-yellow-500;
+  }
+  
+  &.status-busy {
+    @apply bg-red-500;
+  }
+  
+  .avatar-wrapper.w-6 &,
+  .avatar-wrapper.w-8 & {
+    @apply w-2 h-2;
+  }
+  
+  .avatar-wrapper.w-10 &,
+  .avatar-wrapper.w-12 & {
+    @apply w-3 h-3;
+  }
+  
+  .avatar-wrapper.w-16 & {
+    @apply w-4 h-4;
+  }
+}
+
